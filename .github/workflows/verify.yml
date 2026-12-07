@@ -1,0 +1,11 @@
+name: Verify
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.81.0 --profile minimal --component clippy
+      - run: cargo +1.81.0 test
+      - run: cargo +1.81.0 clippy --all-targets -- -D warnings
+      - run: python3 tests/triadic_one_bit_check.py
