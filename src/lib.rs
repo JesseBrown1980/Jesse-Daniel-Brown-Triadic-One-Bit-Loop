@@ -81,3 +81,53 @@ mod discovery_tests {
         assert!(infer_shared_direction(&empty).is_none());
     }
 }
+
+/// Net orientation of a command stream, in Z/3Z.
+pub fn net_orientation(bits: &[bool]) -> u8 {
+    bits.iter().fold(0, |a, &b| (a + if b { 1 } else { 2 }) % 3)
+}
+
+/// Apply a net orientation, including the identity (zero).
+pub fn jump<const N: usize>(s: [u8; N], v: [u8; N], a: u8) -> Option<[u8; N]> {
+    if a > 2 || s.iter().chain(v.iter()).any(|&x| x > 2)
+        || v.iter().all(|&x| x == 0) {
+        return None;
+    }
+    Some(core::array::from_fn(|i| (s[i] + a * v[i]) % 3))
+}
+
+#[cfg(test)]
+mod jump_tests {
+    use super::*;
+
+    #[test]
+    fn exhaustive_endpoint_and_split_composition() {
+        let s = [0, 1, 2];
+        let v = [1, 2, 0];
+        for n in 0..=12 {
+            for mask in 0..(1u32 << n) {
+                let bits: alloc::vec::Vec<bool> =
+                    (0..n).map(|i| mask & (1 << i) != 0).collect();
+                let end = bits.iter().fold(s, |x, &b| step(x, v, b).unwrap());
+                let a = net_orientation(&bits);
+                assert_eq!(jump(s, v, a), Some(end));
+                assert_eq!(jump(end, v, (3 - a) % 3), Some(s));
+                for k in 0..=bits.len() {
+                    let left = net_orientation(&bits[..k]);
+                    let right = net_orientation(&bits[k..]);
+                    assert_eq!((left + right) % 3, a);
+                    assert_eq!(jump(jump(s, v, left).unwrap(), v, right), Some(end));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn invalid_jump_and_identity() {
+        assert_eq!(jump([0], [1], 0), Some([0]));
+        assert_eq!(jump([0], [1], 3), None);
+        assert_eq!(jump([3], [1], 0), None);
+        assert_eq!(jump([0], [3], 0), None);
+        assert_eq!(jump([0], [0], 0), None);
+    }
+}
