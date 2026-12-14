@@ -1,6 +1,22 @@
 # Jesse Daniel Brown — Triadic One-Bit Loop
 2026-12-07 | Asolaria research specification | v1
 
+## December 14, 2026 — Tritbit consolidated acceptance
+
+PRs [#1](https://github.com/JesseBrown1980/Jesse-Daniel-Brown-Triadic-One-Bit-Loop/pull/1) and [#2](https://github.com/JesseBrown1980/Jesse-Daniel-Brown-Triadic-One-Bit-Loop/pull/2) merged. Latest pre-merge integrated [run #40](https://github.com/JesseBrown1980/Jesse-Daniel-Brown-Triadic-One-Bit-Loop/actions/runs/49321359472) PASS. Post-merge CI is separate.
+
+| Certificate | Scope | Evidence |
+|---|---|---|
+| Shared direction and held-out command replay | Known commands, synthetic | [Run 12](https://github.com/JesseBrown1980/Jesse-Daniel-Brown-Triadic-One-Bit-Loop/actions/runs/49292521770) |
+| Original glyph reference codec | 12,288 slice words, not entire GGUF | [Run 22](https://github.com/JesseBrown1980/Jesse-Daniel-Brown-Triadic-One-Bit-Loop/actions/runs/49294648562) |
+| 13-direction bank | Native logical bitstream replay, source vocabulary transductive | [Run 26](https://github.com/JesseBrown1980/Jesse-Daniel-Brown-Triadic-One-Bit-Loop/actions/runs/49312780396) |
+| Omega composition | 4,096 synthetic 60D commands | [Run 29](https://github.com/JesseBrown1980/Jesse-Daniel-Brown-Triadic-One-Bit-Loop/actions/runs/49313057865) |
+| Omega 20-byte packet | 12 base-243 bytes + 8 little-endian count bytes | [Run 33](https://github.com/JesseBrown1980/Jesse-Daniel-Brown-Triadic-One-Bit-Loop/actions/runs/49317226468) |
+| Omega 52-byte envelope | Independent Python SHA256, trusted digest, 416 bit flips | [Run 37](https://github.com/JesseBrown1980/Jesse-Daniel-Brown-Triadic-One-Bit-Loop/actions/runs/49318891712) |
+| HyperBEHCS embedding | 1024 glyphs into seven trits, synthetic 420D endpoints | [Run 40](https://github.com/JesseBrown1980/Jesse-Daniel-Brown-Triadic-One-Bit-Loop/actions/runs/49321359472) |
+
+Codebook: [direction discovery](docs/SHARED-DIRECTION-DISCOVERY-V1.md), [Omega](docs/OMEGA-ENDPOINT-V1.md), [HyperBEHCS](docs/HYPERBEHCS-EMBEDDING-V1.md), [inheritance manifest](docs/INHERITANCE-MANIFEST-V1.md). Original HyperBEHCS is 60 ten-bit glyphs (75 bytes), not 60 trits; its ternary embedding is 420 trits (84 bytes). Endpoint summaries do not recover history. Original selector replay, native SHA256, complete archive accounting and Quant integration remain open. No independent external reviewer signoff claimed.
+
 ## Exact theorem
 For known s in Z/3Z and b in {0,1}, T(s,b)=(s+2b-1) mod 3. Each state has exactly two non-self successors. Given the initial state and length, every binary string of length n corresponds bijectively to a non-staying path of n transitions. Inverse: subtract the chosen increment modulo 3. Encode a successor by its signed modular difference. Uniform independent directions cost one bit per transition; arbitrary independent uniform trits cost log2(3) bits per symbol. An unknown initial state, independent stay operation, framing, or synchronization must be accounted for separately. Deterministic continuation can require zero marginal bits. This is established cyclic-group and constrained coding mathematics; the proposed Asolaria integration is the research contribution, not a claim of priority over that mathematics.
 
