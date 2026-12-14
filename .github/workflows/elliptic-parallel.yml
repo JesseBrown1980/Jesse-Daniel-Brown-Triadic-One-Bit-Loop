@@ -17,5 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup toolchain install 1.81.0 --profile minimal --component clippy
+      - run: |
+          mkdir -p target
+          PYTHONPATH=tests python3 -c 'from original_glyph_codec import rows, tiles; from pathlib import Path; Path("target/tritbit-source-rows.txt").write_text("\n".join(" ".join(map(str,r)) for r in rows(tiles)))'
       - run: cargo +1.81.0 test
       - run: cargo +1.81.0 clippy --all-targets -- -D warnings
