@@ -70,3 +70,70 @@ mod tests {
         assert_ne!(a,b);
     }
 }
+
+impl Omega<60> {
+    /// Canonical 12-byte base-243 displacement plus little-endian u64 count.
+    pub fn pack(self) -> [u8; 20] {
+        let mut out = [0; 20];
+        for (slot, group) in out[..12].iter_mut().zip(self.displacement.chunks_exact(5)) {
+            *slot = group.iter().rev().fold(0u8, |a, &t| a*3+t);
+        }
+        out[12..].copy_from_slice(&self.commands.to_le_bytes());
+        out
+    }
+    pub fn unpack(bytes: &[u8]) -> Option<Self> {
+        if bytes.len()!=20 { return None; }
+        let mut displacement=[0;60];
+        for (&byte, group) in bytes[..12].iter().zip(displacement.chunks_exact_mut(5)) {
+            if byte>=243 { return None; }
+            let mut x=byte;
+            for t in group { *t=x%3; x/=3; }
+        }
+        let commands=u64::from_le_bytes(bytes[12..].try_into().ok()?);
+        if commands==0 && displacement.iter().any(|&x| x!=0) { return None; }
+        if commands==1 && displacement.iter().all(|&x| x==0) { return None; }
+        Some(Self { displacement, commands })
+    }
+}
+#[cfg(test)]
+mod packing_tests {
+    use super::*;
+    #[test]
+    fn every_group_value_and_position() {
+        for position in 0..12 {
+            for value in 0..=255u8 {
+                let mut packet=[0;20];
+                packet[12]=2;
+                packet[position]=value;
+                if value<243 {
+                    let decoded=Omega::unpack(&packet).unwrap();
+                    assert_eq!(decoded.pack(),packet);
+                } else { assert!(Omega::unpack(&packet).is_none()); }
+            }
+        }
+    }
+    #[test]
+    fn composed_packet_replay() {
+        let mut total=Omega::<60>::identity();
+        let start=[2;60];
+        let mut direct=start;
+        for j in 0..4096 {
+            let v=core::array::from_fn(|i| if i==j%60 {1} else {((i+j)%3) as u8});
+            let sign=j%7<3;
+            direct=crate::step(direct,v,sign).unwrap();
+            total=total.combine(Omega::command(v,sign).unwrap()).unwrap();
+            total=Omega::unpack(&total.pack()).unwrap();
+            assert_eq!(total.apply(start),Some(direct));
+        }
+        assert_eq!(total.inverse().apply(direct),Some(start));
+        assert_eq!(total.commands(),4096);
+        assert!(Omega::unpack(&total.pack()[..19]).is_none());
+        assert_eq!(Omega::unpack(&[0;20]),Some(Omega::identity()));
+        let mut invalid=[0;20]; invalid[0]=1;
+        assert!(Omega::unpack(&invalid).is_none());
+        invalid[0]=0; invalid[12]=1;
+        assert!(Omega::unpack(&invalid).is_none());
+        let max=Omega { displacement:[2;60],commands:u64::MAX };
+        assert_eq!(Omega::unpack(&max.pack()),Some(max));
+    }
+}
