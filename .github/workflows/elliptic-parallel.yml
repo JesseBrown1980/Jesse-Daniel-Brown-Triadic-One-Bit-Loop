@@ -1,0 +1,21 @@
+name: Elliptic parallel verification
+on:
+  push:
+  pull_request:
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        curve: [273, 9018]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/elliptic${{ matrix.curve }}.py
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.81.0 --profile minimal --component clippy
+      - run: cargo +1.81.0 test
+      - run: cargo +1.81.0 clippy --all-targets -- -D warnings
