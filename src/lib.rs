@@ -131,3 +131,5 @@ mod jump_tests {
         assert_eq!(jump([0], [0], 0), None);
     }
 }
+
+pub mod omega;
