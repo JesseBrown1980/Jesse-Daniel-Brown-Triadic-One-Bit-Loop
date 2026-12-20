@@ -1,0 +1,12 @@
+PREDICTION|id=Z3-GAUGE-ENTANGLEMENT-V1|phase=FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS|date=2026-12-20|json=0
+PREDICTION|model=Z3_lattice_gauge_on_LxL_torus|link_values_in_Z3|gauge_move_at_a_site=tritbit_step(state,v_star,bit)|v_star=1_outgoing_2_incoming|json=0
+PREDICTION|gauge_move_never_stays=1|gauss_projector=hold_forward_reverse=jump(a)_a_in_0_1_2|global_hold=same_a_at_every_site_changes_nothing|json=0
+PREDICTION|omega_endpoint_of_any_star_command_stream_equals_direct_stepping=1|distinct_histories_same_endpoint_same_state=1|json=0
+PREDICTION|L=8|links=128|independent_star_generators=63|independent_Z_generators=65|pure=1|json=0
+PREDICTION|deconfined|S_trits=cut_stars-1_every_region_tested|KP_R=3_sizes=19,17,16|S=10,9,9,15,14,15,15|S_topo_trits=-1|json=0
+PREDICTION|deconfined|KP_R=2_sizes=9,8,7|S=6,7,5,11,10,9,11|S_topo_trits=-1|json=0
+PREDICTION|confined_electric_vacuum|gauss_law=1|S_topo_trits=0|pixels_product|gauss_law=0|S_topo_trits=0|json=0
+PREDICTION|locality|disk_loop_content=0|row_strip_loop_content=1|json=0
+PREDICTION|brute_force|L=2_orbit=27_all_255_regions_agree|L=3_orbit=6561_8_regions_agree|schmidt_flat=1|ranks_powers_of_3|json=0
+PREDICTION|bits_per_hidden_bond=log2(3)_not_1|reason=the_bond_includes_hold_which_the_one_bit_code_keeps_outside|json=0
+SCOPE|Z3_toy|two_limits_only|intermediate_coupling=NOT_TESTED|SU2_or_SU3=NOT_TESTED|continuum_mass_gap=OPEN|json=0
