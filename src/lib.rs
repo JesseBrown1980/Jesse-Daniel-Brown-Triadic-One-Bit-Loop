@@ -133,3 +133,4 @@ mod jump_tests {
 }
 
 pub mod omega;
+pub mod z3gauge;

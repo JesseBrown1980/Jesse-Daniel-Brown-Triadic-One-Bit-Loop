@@ -1,0 +1,14 @@
+LATTICE|group=Z3|L=8|links=128|star_generators=63|z_generators=65|pure=1|commutation=1|json=0
+TRITBIT_GAUGE_MOVE|step_never_stays_and_inverts=128|jump_hold_forward_reverse=distinct|global_hold_identity=2|omega_stream=600|omega_equals_direct=1|reversed_history_same_endpoint=1|verdict=MEASURED_PASS|json=0
+STATE|name=deconfined|pure=1|gauss_law=1|json=0
+STATE|name=confined|pure=1|gauss_law=1|json=0
+STATE|name=pixels|pure=1|gauss_law=0|json=0
+KP_DISK|R=3|sizes=19,17,16|S_trits_deconfined=10,9,9,15,14,15,15|cut_stars=11,10,10,16,15,16,16|S=cut_stars-1=1|S_topo_trits=-1|json=0
+KP_CONTROLS|R=3|S_topo_confined=0|S_topo_pixels=0|json=0
+KP_DISK|R=2|sizes=9,8,7|S_trits_deconfined=6,7,5,11,10,9,11|cut_stars=7,8,6,12,11,10,12|S=cut_stars-1=1|S_topo_trits=-1|json=0
+KP_CONTROLS|R=2|S_topo_confined=0|S_topo_pixels=0|json=0
+LOCALITY|disk_loop_content=0|row_strip_loop_content=1|json=0
+BRUTE_FORCE|L=2|orbit=27|regions_agree=255|verdict=MEASURED_PASS|json=0
+BRUTE_FORCE|L=3|orbit=6561|regions_agree=8|verdict=MEASURED_PASS|json=0
+MEANING|hidden_bond=1_trit=log2(3)_bits|one_bit_code_covers_forward_and_reverse|the_bond_also_averages_hold|json=0
+BOUNDARY|gauge_group=Z3_toy|limits=zero_and_infinite_electric_coupling|intermediate_coupling=NOT_TESTED|SU2_or_SU3=NOT_TESTED|continuum_mass_gap=OPEN|float_used=0|json=0

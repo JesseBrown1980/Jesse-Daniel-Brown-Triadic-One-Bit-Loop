@@ -5,6 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Z3 predictions frozen before implementation
+        run: |
+          set -euo pipefail
+          PIN=4b11384e249c7380256e9bd9aae93e1543cd82ca
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:docs/Z3-GAUGE-ENTANGLEMENT-PREDICTION.hbp" | grep -Fq 'FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS'
+          if git cat-file -e "$PIN:src/z3gauge.rs" 2>/dev/null; then echo 'module present at freeze' >&2; exit 1; fi
       - run: rustup toolchain install 1.81.0 --profile minimal --component clippy
       - run: |
           mkdir -p target
@@ -15,3 +24,5 @@ jobs:
       - run: python3 tests/original_glyph_audit.py
       - run: python3 tests/original_glyph_codec.py
       - run: python3 tests/omega_receipt_check.py
+      - run: cargo +1.81.0 run --release --example z3_receipt > target/z3.hbp && cmp target/z3.hbp docs/Z3-GAUGE-ENTANGLEMENT-RECEIPT.hbp
+      - run: "! grep -nE '\\bf(32|64)\\b' src/z3gauge.rs"
